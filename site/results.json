@@ -1,0 +1,92 @@
+[
+  {
+    "method": "VTK contour (baseline)",
+    "shape": "sphere",
+    "spacing": [
+      1,
+      1,
+      1
+    ],
+    "triangles": 3740,
+    "volume_error_pct": -0.596,
+    "area_error_pct": -0.314,
+    "max_distance": 0.0122,
+    "boundary_edges": 0,
+    "ms": 2.3
+  },
+  {
+    "method": "VTK contour (baseline)",
+    "shape": "torus",
+    "spacing": [
+      1,
+      1,
+      1
+    ],
+    "triangles": 4568,
+    "volume_error_pct": -1.231,
+    "area_error_pct": -0.368,
+    "max_distance": 0.0306,
+    "boundary_edges": 0,
+    "ms": 2.5
+  },
+  {
+    "method": "VTK contour (baseline)",
+    "shape": "box",
+    "spacing": [
+      1,
+      1,
+      1
+    ],
+    "triangles": 3068,
+    "volume_error_pct": -1.026,
+    "area_error_pct": -4.532,
+    "max_distance": 0.137,
+    "boundary_edges": 0,
+    "ms": 1.3
+  },
+  {
+    "method": "VTK contour (baseline)",
+    "shape": "sphere",
+    "spacing": [
+      0.5,
+      0.5,
+      1.5
+    ],
+    "triangles": 8356,
+    "volume_error_pct": -0.502,
+    "area_error_pct": -0.27,
+    "max_distance": 0.0279,
+    "boundary_edges": 0,
+    "ms": 2.1
+  },
+  {
+    "method": "VTK contour (baseline)",
+    "shape": "torus",
+    "spacing": [
+      0.5,
+      0.5,
+      1.5
+    ],
+    "triangles": 11260,
+    "volume_error_pct": -1.432,
+    "area_error_pct": -0.449,
+    "max_distance": 0.0685,
+    "boundary_edges": 0,
+    "ms": 3.7
+  },
+  {
+    "method": "VTK contour (baseline)",
+    "shape": "box",
+    "spacing": [
+      0.5,
+      0.5,
+      1.5
+    ],
+    "triangles": 6908,
+    "volume_error_pct": -0.559,
+    "area_error_pct": -3.452,
+    "max_distance": 0.1776,
+    "boundary_edges": 0,
+    "ms": 2.1
+  }
+]

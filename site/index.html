@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isosurface Lab: results</title>
+<meta name="description" content="How accurately different methods turn a CT-style volume into a surface.">
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#d5d9dd, #353b41); --soft: light-dark(#57606a, #a3adb7); }
+  body { margin: 0 auto; max-width: 60rem; padding: 3rem 1.25rem; font: 1rem/1.6 system-ui, sans-serif;
+         color: light-dark(#16191c, #eceff1); background: light-dark(#fff, #14171a); }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 1rem; }
+  h2 { font-size: 1.2rem; margin: 2.5rem 0 .5rem; }
+  p { max-width: 42rem; }
+  .note { color: var(--soft); }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { font-weight: 600; }
+  a { color: light-dark(#0b5cad, #7db8f5); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Isosurface Lab</h1>
+  <p>A CT scan is a block of numbers. Showing a bone in 3D means finding the surface hidden in that block. These tests measure how close each method gets, on shapes whose exact size is known.</p>
+  <p class="note">Only the baseline, VTK's contour filter, is finished. Marching tetrahedra, surface nets and dual contouring will appear here as they are written.</p>
+  <div id="results"><p>Loading results…</p></div>
+  <p class="note">Distances use the same units as the grid spacing. Times are for one run on one computer, so treat them as rough.</p>
+  <p><a href="https://github.com/FT-snow/isosurface-lab">Code and method on GitHub</a></p>
+</main>
+<script>
+  const columns = [
+    ["Method", r => r.method], ["Shape", r => r.shape],
+    ["Volume error", r => r.volume_error_pct.toFixed(2) + "%"],
+    ["Area error", r => r.area_error_pct.toFixed(2) + "%"],
+    ["Largest distance", r => r.max_distance.toFixed(3)],
+    ["Hole edges", r => r.boundary_edges],
+    ["Triangles", r => r.triangles.toLocaleString("en")],
+    ["Time", r => r.ms.toFixed(1) + " ms"],
+  ];
+  const cells = (tag, values) => {
+    const row = document.createElement("tr");
+    for (const value of values) {
+      const cell = document.createElement(tag);
+      if (tag === "th") cell.scope = "col";
+      cell.textContent = value;
+      row.append(cell);
+    }
+    return row;
+  };
+  const box = document.getElementById("results");
+  fetch("results.json").then(r => r.ok ? r.json() : Promise.reject()).then(rows => {
+    box.replaceChildren();
+    for (const [spacing, group] of Map.groupBy(rows, r => r.spacing.join(" × "))) {
+      const title = document.createElement("h2");
+      title.textContent = `Grid spacing ${spacing}`;
+      const scroll = document.createElement("div");
+      scroll.className = "scroll";
+      const table = document.createElement("table");
+      table.createTHead().append(cells("th", columns.map(c => c[0])));
+      table.createTBody().append(...group.map(r => cells("td", columns.map(c => c[1](r)))));
+      scroll.append(table);
+      box.append(title, scroll);
+    }
+  }).catch(() => { box.textContent = "The results could not be loaded. They are also in site/results.json on GitHub."; });
+</script>
+</body>
+</html>
